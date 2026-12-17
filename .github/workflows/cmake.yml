@@ -38,7 +38,9 @@ jobs:
             echo '::error::No installed application binary found.'
             exit 1
           fi
-          lipo -verify_arch arm64 x86_64 "${binaries[@]}"
+          for binary in "${binaries[@]}"; do
+            lipo "${binary}" -verify_arch arm64 x86_64
+          done
       - env:
           BUILD_TYPE: '${{ matrix.build-type }}'
         name: Package
