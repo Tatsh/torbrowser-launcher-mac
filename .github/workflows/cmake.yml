@@ -30,6 +30,15 @@ jobs:
           BUILD_TYPE: '${{ matrix.build-type }}'
         name: Install
         run: cmake --install "${GITHUB_WORKSPACE}/build" --config "${BUILD_TYPE}" --verbose
+      - name: 'Verify universal binary'
+        run: |
+          shopt -s nullglob
+          binaries=(build/prefix/*.app/Contents/MacOS/*)
+          if [[ ${#binaries[@]} -eq 0 ]]; then
+            echo '::error::No installed application binary found.'
+            exit 1
+          fi
+          lipo -verify_arch arm64 x86_64 "${binaries[@]}"
       - env:
           BUILD_TYPE: '${{ matrix.build-type }}'
         name: Package
@@ -54,7 +63,7 @@ jobs:
       fail-fast: false
       matrix:
         build-type: [Debug, Release]
-        os: [macos-latest, macos-15-intel]
+        os: [macos-latest]
   publish-draft-release:
     if: ${{ github.ref_type == 'tag' }}
     name: 'Publish Draft Release'
@@ -79,14 +88,12 @@ jobs:
           slug="${REPO#*/}"
           expected=()
           missing=()
-          for arch in arm64 x86_64; do
-            for ext in dmg zip; do
-              name="${slug}-${version}-Darwin-${arch}-Release.${ext}"
-              expected+=("$name")
-              if [[ ! -f "dist/${name}" ]]; then
-                missing+=("$name")
-              fi
-            done
+          for ext in dmg zip; do
+            name="${slug}-${version}-Darwin-universal-Release.${ext}"
+            expected+=("$name")
+            if [[ ! -f "dist/${name}" ]]; then
+              missing+=("$name")
+            fi
           done
           if [[ ${#missing[@]} -gt 0 ]]; then
             echo "::error::Refusing to publish ${TAG}: ${#missing[@]} of ${#expected[@]} expected assets are missing."

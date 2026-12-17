@@ -34,6 +34,7 @@ killall
 libera
 libsonnet
 libtbl
+lipo
 lldb
 lproj
 mktemp
@@ -45,6 +46,7 @@ nobrowse
 nonexistent
 noone
 noverify
+nullglob
 numpydoc
 oneline
 pbxproj
@@ -62,6 +64,7 @@ sbclaude
 schemafile
 shellcheck
 shellformat
+shopt
 snapcraft
 srcs
 statusline

@@ -110,15 +110,13 @@ jobs:
           attached=$(gh release view "$TAG" --repo "$REPO" --json assets --jq '.assets[].name')
           expected=()
           missing=()
-          for arch in arm64 x86_64; do
-            for build_type in Debug Release; do
-              for ext in dmg zip; do
-                name="${slug}-${version}-Darwin-${arch}-${build_type}.${ext}"
-                expected+=("$name")
-                if ! grep -qxF "$name" <<< "$attached"; then
-                  missing+=("$name")
-                fi
-              done
+          for build_type in Debug Release; do
+            for ext in dmg zip; do
+              name="${slug}-${version}-Darwin-universal-${build_type}.${ext}"
+              expected+=("$name")
+              if ! grep -qxF "$name" <<< "$attached"; then
+                missing+=("$name")
+              fi
             done
           done
           if [[ ${#missing[@]} -gt 0 ]]; then

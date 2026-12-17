@@ -52,11 +52,6 @@ install(TARGETS ${CMAKE_PROJECT_NAME} BUNDLE DESTINATION ${BUNDLE_INSTALL_PREFIX
 set(CPACK_GENERATOR DragNDrop ZIP)
 set(CPACK_PACKAGE_VENDOR Tatsh)
 set(CPACK_RESOURCE_FILE_LICENSE ${CMAKE_SOURCE_DIR}/LICENSE.txt)
-if(CMAKE_HOST_SYSTEM_PROCESSOR STREQUAL "arm64")
-  set(__cpack_system_name Darwin-arm64)
-else()
-  set(__cpack_system_name Darwin-x86_64)
-endif()
 set(CPACK_PACKAGE_FILE_NAME
-    ${GITHUB_SLUG}-${CMAKE_PROJECT_VERSION}-${__cpack_system_name}-${CMAKE_BUILD_TYPE})
+    ${GITHUB_SLUG}-${CMAKE_PROJECT_VERSION}-Darwin-universal-${CMAKE_BUILD_TYPE})
 include(CPack)
