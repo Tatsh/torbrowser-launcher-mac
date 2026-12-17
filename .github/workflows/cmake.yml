@@ -40,6 +40,7 @@ jobs:
             exit 1
           fi
           for binary in "${binaries[@]}"; do
+            echo "${binary}: $(lipo -archs "${binary}")"
             lipo "${binary}" -verify_arch arm64 x86_64
           done
       - env:
